@@ -112,14 +112,16 @@ pub fn build_emulated_server_hello(
     // --- ServerHello ---
     let mut extensions = Vec::new();
     let key = gen_fake_x25519_key(rng);
+    // supported_versions extension
+    extensions.extend_from_slice(&0x002bu16.to_be_bytes());
+    extensions.extend_from_slice(&(2u16).to_be_bytes());
+    extensions.extend_from_slice(&0x0304u16.to_be_bytes());
+    // key_share extension
     extensions.extend_from_slice(&0x0033u16.to_be_bytes());
     extensions.extend_from_slice(&(2 + 2 + 32u16).to_be_bytes());
     extensions.extend_from_slice(&0x001du16.to_be_bytes());
     extensions.extend_from_slice(&(32u16).to_be_bytes());
     extensions.extend_from_slice(&key);
-    extensions.extend_from_slice(&0x002bu16.to_be_bytes());
-    extensions.extend_from_slice(&(2u16).to_be_bytes());
-    extensions.extend_from_slice(&0x0304u16.to_be_bytes());
     let extensions_len = extensions.len() as u16;
 
     let body_len = 2 + // version
