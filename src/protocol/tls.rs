@@ -528,8 +528,8 @@ pub fn build_server_hello(
 
     // Build ServerHello
     let server_hello = ServerHelloBuilder::new(session_id.to_vec())
-        .with_x25519_key(&x25519_key)
         .with_tls13_version()
+        .with_x25519_key(&x25519_key)
         .build_record();
 
     // Build Change Cipher Spec record
